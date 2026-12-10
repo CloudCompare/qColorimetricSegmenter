@@ -61,7 +61,7 @@ HSVDialog::HSVDialog(ccPickingHub* pickingHub, QWidget* parent)
 	//auto disable picking mode on quit
 	connect(this, &QDialog::finished, [&]()
 	{
-		//if (pointPickingButton_first->isChecked()) pointPickingButton_first->setChecked(false); 
+		//if (pointPickingButton_first->isChecked()) pointPickingButton_first->setChecked(false);
 		if (m_pickingHub)
 			m_pickingHub->removeListener(this);
 	}

@@ -37,8 +37,8 @@ struct Hsv
 		float r = rgb.r / 255.0f;
 		float g = rgb.g / 255.0f;
 		float b = rgb.b / 255.0f;
-		float maxComp = std::max(std::max(r, g), b);
-		float minComp = std::min(std::min(r, g), b);
+		float maxComp = std::max({r, g, b});
+		float minComp = std::min({r, g, b});
 		float deltaComp = maxComp - minComp;
 
 		float hue = 0;

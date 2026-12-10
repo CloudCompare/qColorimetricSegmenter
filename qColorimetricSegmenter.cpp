@@ -197,11 +197,11 @@ std::vector<ccPointCloud*> ColorimetricSegmenter::getSelectedPointClouds()
 
 	ccHObject::Container selectedEntities = m_app->getSelectedEntities();
 	std::vector<ccPointCloud*> clouds;
-	for (size_t i = 0; i < selectedEntities.size(); ++i)
+	for (auto & selectedEntitie : selectedEntities)
 	{
-		if (selectedEntities[i]->isKindOf(CC_TYPES::POINT_CLOUD))
+		if (selectedEntitie->isKindOf(CC_TYPES::POINT_CLOUD))
 		{
-			clouds.push_back(static_cast<ccPointCloud*>(selectedEntities[i]));
+			clouds.push_back(static_cast<ccPointCloud*>(selectedEntitie));
 		}
 	}
 
@@ -379,9 +379,9 @@ void ColorimetricSegmenter::filterScalar()
 	ShowDurationNow(startTime);
 }
 
-typedef QSharedPointer<CCCoreLib::ReferenceCloud> _Region;
-typedef std::vector<_Region> _RegionSet;
-typedef std::vector<_RegionSet> SetOfRegionSet;
+using _Region = QSharedPointer<CCCoreLib::ReferenceCloud>;
+using _RegionSet = std::vector<_Region>;
+using SetOfRegionSet = std::vector<_RegionSet>;
 
 /**
  * @brief KNNRegions Determines the neighboring regions of a region.
@@ -601,9 +601,9 @@ bool ColorimetricSegmenter::RegionGrowing(	RegionSet& regions,
 				}
 				octree->findNearestNeighborsStartingFromCell(nNSS);
 
-				for (int i = 0; i < nNSS.pointsInNeighbourhood.size(); i++)
+				for (auto& nnSet : nNSS.pointsInNeighbourhood)
 				{
-					unsigned p = nNSS.pointsInNeighbourhood[i].pointIndex;
+					unsigned p = nnSet.pointIndex;
 					// if p is labelled
 					if (std::find(unlabeledPoints.begin(), unlabeledPoints.end(), p) != unlabeledPoints.end())
 					{
@@ -1048,7 +1048,7 @@ Generate nxnxn clusters of points according to their color value (RGB)
 @param clusterPerDim : coefficient uses to split each RGB component
 Returns a map of nxnxn keys, for each key a vector of the points index in the partition
 */
-typedef std::map< size_t, std::vector<unsigned> > ClusterMap;
+using ClusterMap = std::map< size_t, std::vector<unsigned> >;
 static bool GetKeyCluster(const ccPointCloud& cloud, size_t clusterPerDim, ClusterMap& clusterMap)
 {
 	Q_ASSERT(ccColor::MAX == 255);

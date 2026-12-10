@@ -37,8 +37,8 @@ ScalarDialog::ScalarDialog(ccPickingHub* pickingHub, QWidget* parent)
 	//Link between Ui and actions
     connect(pointPickingButton_first, &QCheckBox::toggled, this, &ScalarDialog::pickPoint_first);
     connect(pointPickingButton_second, &QCheckBox::toggled, this, &ScalarDialog::pickPoint_second);
-	
-		
+
+
 	//auto disable picking mode on quit
 	connect(this, &QDialog::finished, [&]()
 	{

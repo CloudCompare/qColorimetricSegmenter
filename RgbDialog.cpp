@@ -17,12 +17,14 @@
 
 #include "RgbDialog.h"
 
-//common
+// CCPluginAPI
 #include <ccPickingHub.h>
-#include <ccGenericPointCloud.h>
 #include <ccQtHelpers.h>
 
-//Qt
+// qCC_db
+#include <ccGenericPointCloud.h>
+
+// Qt
 #include <QCheckBox>
 
 //Semi-persistent parameters

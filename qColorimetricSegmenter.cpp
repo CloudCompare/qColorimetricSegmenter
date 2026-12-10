@@ -15,28 +15,30 @@
 //#                                                                        #
 //##########################################################################
 
-//Local
 #include "qColorimetricSegmenter.h"
-#include "HSV.h"
-#include "RgbDialog.h"
-#include "HSVDialog.h"
-#include "ScalarDialog.h"
-#include "QuantiDialog.h"
-#include "KmeansDlg.h"
 
-//CloudCompare
+// Local
+#include "HSV.h"
+#include "HSVDialog.h"
+#include "KmeansDlg.h"
+#include "QuantiDialog.h"
+#include "RgbDialog.h"
+#include "ScalarDialog.h"
+
+// CCCoreLib
+#include <DistanceComputationTools.h>
+#include <ReferenceCloud.h>
+
+// qCC_db
 #include <ccLog.h>
 #include <ccPointCloud.h>
 
-//CCCoreLib
-#include <DistanceComputationTools.h>
+// Qt
+#include <QMainWindow>
 
-//System
+// System
 #include <algorithm>
 #include <map>
-
-//Qt
-#include <QMainWindow>
 
 static void ShowDurationNow(const std::chrono::high_resolution_clock::time_point& startTime)
 {

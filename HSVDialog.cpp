@@ -17,17 +17,17 @@
 
 #include "HSVDialog.h"
 
-//Local
+// Local
 #include "HSV.h"
 
-//common
+// CCPluginAPI
 #include <ccPickingHub.h>
 #include <ccQtHelpers.h>
 
-//qCC_db
+// qCC_db
 #include <ccGenericPointCloud.h>
 
-//Qt
+// Qt
 #include <QCheckBox>
 
 //Semi-persistent parameters
@@ -86,7 +86,7 @@ void HSVDialog::pickPoint(bool state)
 	{
 		return;
 	}
-	
+
 	if (state)
 	{
 		if (!m_pickingHub->addListener(this, true))
@@ -99,7 +99,7 @@ void HSVDialog::pickPoint(bool state)
 	{
 		m_pickingHub->removeListener(this);
 	}
-	
+
 	pointPickingButton_first->blockSignals(true);
 	pointPickingButton_first->setChecked(state);
 	pointPickingButton_first->blockSignals(false);

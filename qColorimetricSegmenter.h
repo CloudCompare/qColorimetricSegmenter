@@ -17,14 +17,23 @@
 //#                                                                        #
 //##########################################################################
 
-#include "ccStdPluginInterface.h"
+// CCPluginStub
+#include <ccStdPluginInterface.h>
 
-//CCCoreLib
-#include <ReferenceCloud.h>
-
-//Qt
+// Qt
+#include <QAction>
+#include <QList>
 #include <QObject>
-#include <QtGui>
+#include <QSharedPointer>
+#include <QString>
+
+// System
+#include <vector>
+
+namespace CCCoreLib
+{
+	class ReferenceCloud;
+} // namespace CCCoreLib
 
 class ccPointCloud;
 

@@ -17,11 +17,13 @@
 
 #include "ScalarDialog.h"
 
-//common
+// CCPluginAPI
 #include <ccPickingHub.h>
+
+// qCC_db
 #include <ccGenericPointCloud.h>
 
-//Qt
+// Qt
 #include <QCheckBox>
 
 ScalarDialog::ScalarDialog(ccPickingHub* pickingHub, QWidget* parent)

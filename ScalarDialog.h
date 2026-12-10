@@ -17,10 +17,13 @@
 //#                                                                        #
 //##########################################################################
 
+// Ui
 #include <ui_ScalarDialog.h>
-#include "ccPickingListener.h"
 
-//Qt
+// CCPluginAPI
+#include <ccPickingListener.h>
+
+// Qt
 #include <QDialog>
 
 class ccPickingHub;

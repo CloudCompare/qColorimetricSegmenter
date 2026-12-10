@@ -17,9 +17,10 @@
 //#                                                                        #
 //##########################################################################
 
+// Ui
 #include <ui_KmeansDlg.h>
 
-//Qt
+// Qt
 #include <QDialog>
 
 class KmeansDlg : public QDialog, public Ui::KmeansDialog

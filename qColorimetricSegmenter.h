@@ -17,14 +17,23 @@
 //#                                                                        #
 //##########################################################################
 
-#include "ccStdPluginInterface.h"
+// CCPluginStub
+#include <ccStdPluginInterface.h>
 
-//CCCoreLib
-#include <ReferenceCloud.h>
-
-//Qt
+// Qt
+#include <QAction>
+#include <QList>
 #include <QObject>
-#include <QtGui>
+#include <QSharedPointer>
+#include <QString>
+
+// System
+#include <vector>
+
+namespace CCCoreLib
+{
+	class ReferenceCloud;
+} // namespace CCCoreLib
 
 class ccPointCloud;
 
@@ -73,9 +82,9 @@ private:
 	void filterRgbWithSegmentation();
 
 	//! Region (shared)
-	typedef QSharedPointer<CCCoreLib::ReferenceCloud> Region;
+	using Region = QSharedPointer<CCCoreLib::ReferenceCloud>;
 	//! Region set
-	typedef std::vector<Region> RegionSet;
+	using RegionSet = std::vector<Region>;
 
 	/**
 	 * @brief Segmentation method grouping the points into regions of similar colors.
@@ -89,9 +98,9 @@ private:
 	 */
 	static bool RegionGrowing(	RegionSet& regions,
 								ccPointCloud* pointCloud,
-								const unsigned TNN,
-								const double TPP,
-								const double TD);
+								unsigned TNN,
+								double TPP,
+								double TD);
 
 	/**
 	 * @brief Merge previously created regions in 'regionGrowing' method.
@@ -107,10 +116,10 @@ private:
 	static bool RegionMergingAndRefinement(	RegionSet& mergedRegions,
 											ccPointCloud* basePointCloud,
 											const RegionSet& regions,
-											const unsigned TNN,
-											const double TRR,
-											const double TD,
-											const unsigned Min);
+											unsigned TNN,
+											double TRR,
+											double TD,
+											unsigned Min);
 
 private: //members
 

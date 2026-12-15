@@ -17,11 +17,13 @@
 
 #include "ScalarDialog.h"
 
-//common
+// CCPluginAPI
 #include <ccPickingHub.h>
+
+// qCC_db
 #include <ccGenericPointCloud.h>
 
-//Qt
+// Qt
 #include <QCheckBox>
 
 ScalarDialog::ScalarDialog(ccPickingHub* pickingHub, QWidget* parent)
@@ -37,8 +39,8 @@ ScalarDialog::ScalarDialog(ccPickingHub* pickingHub, QWidget* parent)
 	//Link between Ui and actions
     connect(pointPickingButton_first, &QCheckBox::toggled, this, &ScalarDialog::pickPoint_first);
     connect(pointPickingButton_second, &QCheckBox::toggled, this, &ScalarDialog::pickPoint_second);
-	
-		
+
+
 	//auto disable picking mode on quit
 	connect(this, &QDialog::finished, [&]()
 	{

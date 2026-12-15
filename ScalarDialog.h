@@ -17,10 +17,13 @@
 //#                                                                        #
 //##########################################################################
 
+// Ui
 #include <ui_ScalarDialog.h>
-#include "ccPickingListener.h"
 
-//Qt
+// CCPluginAPI
+#include <ccPickingListener.h>
+
+// Qt
 #include <QDialog>
 
 class ccPickingHub;
@@ -35,7 +38,7 @@ public:
     explicit ScalarDialog(ccPickingHub* pickingHub, QWidget* parent = nullptr);
 
 	//! Inherited from ccPickingListener
-	virtual void onItemPicked(const PickedItem& pi);
+	void onItemPicked(const PickedItem& pi) override;
 
 public slots:
 	void pickPoint_first(bool);

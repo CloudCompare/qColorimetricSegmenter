@@ -17,10 +17,13 @@
 //#                                                                        #
 //##########################################################################
 
+// Ui
 #include <ui_HSVDialog.h>
+
+// CCPluginAPI
 #include <ccPickingListener.h>
 
-//Qt
+// Qt
 #include <QDialog>
 
 class ccPickingHub;

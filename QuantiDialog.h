@@ -17,9 +17,10 @@
 //#                                                                        #
 //##########################################################################
 
+// Ui
 #include <ui_QuantiDialog.h>
 
-//Qt
+// Qt
 #include <QDialog>
 
 class QuantiDialog : public QDialog, public Ui::QuantiDialog
